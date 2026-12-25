@@ -1,0 +1,372 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1336" height="804" viewBox="0 0 1336 804" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">WS2812 Controller — Firmware Flowchart</title>
+  <desc id="svg-desc">Flowchart for an ATmega8 driving eight WS2812 LEDs. The main program waits for the ADC-ready flag at startup and for the frame-request flag in the frame loop. The ADC and Timer1 compare match interrupt handlers run in response to separate hardware events.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#475569" />
+    </marker>
+  </defs>
+  <g fill="#0F172A" font-family="Arial, Helvetica, sans-serif">
+    <g id="background">
+      <rect x="0" y="0" width="1336" height="804" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.4" />
+    </g>
+    <g id="title">
+      <text text-anchor="start" font-size="27" font-weight="700" fill="#0F172A">
+        <tspan x="22" y="41.005">WS2812 Controller — Firmware Flowchart</tspan>
+      </text>
+    </g>
+    <g id="subtitle">
+      <text text-anchor="start" font-size="16" font-weight="400" fill="#475569">
+        <tspan x="22" y="63.52">ATmega8 · 8 MHz · AVR Assembly · 8 × WS2812</tspan>
+      </text>
+    </g>
+    <g id="main-heading">
+      <text text-anchor="start" font-size="20" font-weight="700" fill="#0F172A">
+        <tspan x="42" y="106.9">Main Program</tspan>
+      </text>
+    </g>
+    <g id="startup-heading">
+      <text text-anchor="start" font-size="15" font-weight="700" fill="#475569">
+        <tspan x="48" y="131.175">Initialization</tspan>
+      </text>
+    </g>
+    <g id="cycle-heading">
+      <text text-anchor="start" font-size="15" font-weight="700" fill="#475569">
+        <tspan x="411" y="131.175">Frame loop</tspan>
+      </text>
+    </g>
+    <g id="reset">
+      <rect x="88" y="150" width="152" height="36" rx="14" fill="#E2E8F0" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">
+        <tspan x="164" y="173.1">Reset</tspan>
+      </text>
+    </g>
+    <g id="setup">
+      <rect x="48" y="207" width="232" height="60" rx="0" fill="#F1F5F9" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="164" y="224.1">Set stack pointer to RAMEND</tspan>
+        <tspan x="164" y="242.1">Clear zero register, flags</tspan>
+        <tspan x="164" y="260.1">and color index</tspan>
+      </text>
+    </g>
+    <g id="pb0">
+      <rect x="48" y="288" width="232" height="47" rx="0" fill="#F1F5F9" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="164" y="307.6">Clear PB0 output latch</tspan>
+        <tspan x="164" y="325.6">Configure PB0 as output</tspan>
+      </text>
+    </g>
+    <g id="adc-init">
+      <rect x="48" y="356" width="232" height="65" rx="0" fill="#F1F5F9" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="164" y="375.6">Enable ADC and ADC interrupt</tspan>
+        <tspan x="164" y="393.6">ADC0, AVCC reference, 10-bit</tspan>
+        <tspan x="164" y="411.6">Prescaler ÷128 (62.5 kHz)</tspan>
+      </text>
+    </g>
+    <g id="timer-init">
+      <rect x="48" y="442" width="232" height="49" rx="0" fill="#F1F5F9" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="164" y="462.6">Keep Timer1 stopped</tspan>
+        <tspan x="164" y="480.6">Enable Compare Match A IRQ</tspan>
+      </text>
+    </g>
+    <g id="first">
+      <rect x="48" y="512" width="232" height="49" rx="0" fill="#F1F5F9" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="164" y="532.6">Enable global interrupts</tspan>
+        <tspan x="164" y="550.6">Start first ADC conversion</tspan>
+      </text>
+    </g>
+    <g id="ready">
+      <polygon points="164,582 268,614 164,646 60,614" fill="#EFF6FF" stroke="#64748B" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">
+        <tspan x="164" y="619.52">ADC Ready?</tspan>
+      </text>
+    </g>
+    <g id="seed">
+      <rect x="48" y="668" width="232" height="51" rx="0" fill="#F1F5F9" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="164" y="689.6">Set Frame Request</tspan>
+        <tspan x="164" y="707.6">Clear ADC Ready</tspan>
+      </text>
+    </g>
+    <g id="request">
+      <polygon points="560,158 664,191 560,224 456,191" fill="#EFF6FF" stroke="#64748B" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">
+        <tspan x="560" y="196.52">Frame Request?</tspan>
+      </text>
+    </g>
+    <g id="snapshot">
+      <rect x="411" y="246" width="298" height="72" rx="0" fill="#FFF7ED" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="560" y="269.1">Disable interrupts</tspan>
+        <tspan x="560" y="287.1">Clear Frame Request, copy ADC result</tspan>
+        <tspan x="560" y="305.1">from SRAM, then enable interrupts</tspan>
+      </text>
+    </g>
+    <g id="period">
+      <rect x="411" y="340" width="298" height="76" rx="0" fill="#FFFFFF" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="560" y="365.1">Calculate Timer1 compare value</tspan>
+        <tspan x="560" y="383.1">N = 6250 + 55 × A − floor(A / 64)</tspan>
+        <tspan x="560" y="401.1">OCR1A = N − 1 (A is the ADC result)</tspan>
+      </text>
+    </g>
+    <g id="color">
+      <rect x="411" y="433" width="298" height="63" rx="0" fill="#FFFFFF" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="560" y="451.6">Clear all RGB channels</tspan>
+        <tspan x="560" y="469.6">Set Red / Green / Blue to 0xFF</tspan>
+        <tspan x="560" y="487.6">for index 0 / 1 / 2, respectively</tspan>
+      </text>
+    </g>
+    <g id="arm">
+      <rect x="411" y="513" width="298" height="76" rx="0" fill="#FFF7ED" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="560" y="538.1">Disable interrupts</tspan>
+        <tspan x="560" y="556.1">Reset TCNT1 and load OCR1A</tspan>
+        <tspan x="560" y="574.1">Clear OCF1A, then start CTC (÷256)</tspan>
+      </text>
+    </g>
+    <g id="send">
+      <rect x="411" y="610" width="298" height="70" rx="0" fill="#FEF3C7" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="560" y="632.1">Send 192 bits to 8 LEDs (240 µs)</tspan>
+        <tspan x="560" y="650.1">GRB, MSB first, 1.25 µs per bit</tspan>
+        <tspan x="560" y="668.1">Enable interrupts after the frame</tspan>
+      </text>
+    </g>
+    <g id="next">
+      <rect x="411" y="702" width="298" height="57" rx="0" fill="#FFFFFF" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="560" y="726.6">Start next single ADC conversion</tspan>
+        <tspan x="560" y="744.6">Advance color index modulo 3</tspan>
+      </text>
+    </g>
+    <g id="adc-heading">
+      <text text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">
+        <tspan x="911" y="107.6">ADC Conversion</tspan>
+        <tspan x="911" y="131.2">Complete ISR</tspan>
+      </text>
+    </g>
+    <g id="adc-event">
+      <rect x="796" y="150" width="230" height="46" rx="14" fill="#F0FDF4" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">
+        <tspan x="911" y="178.1">ADC conversion complete</tspan>
+      </text>
+    </g>
+    <g id="adc-save">
+      <rect x="796" y="217" width="230" height="43" rx="0" fill="#F0FDF4" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="911" y="243.6">Save r16 and SREG</tspan>
+      </text>
+    </g>
+    <g id="adc-low">
+      <rect x="796" y="281" width="230" height="47" rx="0" fill="#F0FDF4" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="911" y="300.6">Read ADCL</tspan>
+        <tspan x="911" y="318.6">Store low byte in SRAM</tspan>
+      </text>
+    </g>
+    <g id="adc-high">
+      <rect x="796" y="349" width="230" height="47" rx="0" fill="#F0FDF4" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="911" y="368.6">Read ADCH</tspan>
+        <tspan x="911" y="386.6">Store high byte in SRAM</tspan>
+      </text>
+    </g>
+    <g id="adc-flag">
+      <rect x="796" y="417" width="230" height="43" rx="0" fill="#F0FDF4" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="911" y="443.6">Set ADC Ready</tspan>
+      </text>
+    </g>
+    <g id="adc-restore">
+      <rect x="796" y="481" width="230" height="43" rx="0" fill="#F0FDF4" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="911" y="507.6">Restore SREG and r16</tspan>
+      </text>
+    </g>
+    <g id="adc-reti">
+      <rect x="849" y="545" width="124" height="38" rx="14" fill="#E2E8F0" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Consolas, Courier New, monospace">
+        <tspan x="911" y="569.52">RETI</tspan>
+      </text>
+    </g>
+    <g id="timer-heading">
+      <text text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">
+        <tspan x="1185" y="107.6">Timer1 Compare</tspan>
+        <tspan x="1185" y="131.2">Match A ISR</tspan>
+      </text>
+    </g>
+    <g id="timer-event">
+      <rect x="1070" y="150" width="230" height="46" rx="14" fill="#F0FDF4" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">
+        <tspan x="1185" y="178.1">Timer1 compare match A</tspan>
+      </text>
+    </g>
+    <g id="timer-save">
+      <rect x="1070" y="217" width="230" height="43" rx="0" fill="#F0FDF4" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="1185" y="243.6">Save r16 and SREG</tspan>
+      </text>
+    </g>
+    <g id="timer-stop">
+      <rect x="1070" y="281" width="230" height="47" rx="0" fill="#F0FDF4" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="1185" y="309.6">Stop Timer1 (TCCR1B = 0)</tspan>
+      </text>
+    </g>
+    <g id="timer-flag">
+      <rect x="1070" y="349" width="230" height="47" rx="0" fill="#F0FDF4" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="1185" y="377.6">Set Frame Request</tspan>
+      </text>
+    </g>
+    <g id="timer-restore">
+      <rect x="1070" y="417" width="230" height="43" rx="0" fill="#F0FDF4" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="15" font-weight="400" fill="#0F172A">
+        <tspan x="1185" y="443.6">Restore SREG and r16</tspan>
+      </text>
+    </g>
+    <g id="timer-reti">
+      <rect x="1123" y="481" width="124" height="38" rx="14" fill="#E2E8F0" stroke="#475569" stroke-width="1.4" />
+      <text text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" font-family="Consolas, Courier New, monospace">
+        <tspan x="1185" y="505.52">RETI</tspan>
+      </text>
+    </g>
+    <g id="edge-1">
+      <polyline points="164,186 164,207" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-2">
+      <polyline points="164,267 164,288" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-3">
+      <polyline points="164,335 164,356" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-4">
+      <polyline points="164,421 164,442" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-5">
+      <polyline points="164,491 164,512" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-6">
+      <polyline points="164,561 164,582" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-7">
+      <polyline points="164,646 164,668" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <text x="185" y="661.8" text-anchor="middle" font-size="14">Yes</text>
+    </g>
+    <g id="edge-8">
+      <polyline points="268,614 303,614 303,598 216,598" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <text x="275" y="592.8" text-anchor="middle" font-size="14">No</text>
+    </g>
+    <g id="edge-9">
+      <polyline points="164,719 164,745 337,745 337,144 560,144 560,158" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-10">
+      <polyline points="456,191 391,191 391,174.5 508,174.5" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <text x="430.75" y="169.3" text-anchor="middle" font-size="14">No</text>
+    </g>
+    <g id="edge-11">
+      <polyline points="560,224 560,246" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <text x="581" y="239.8" text-anchor="middle" font-size="14">Yes</text>
+    </g>
+    <g id="edge-12">
+      <polyline points="560,318 560,340" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-13">
+      <polyline points="560,416 560,433" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-14">
+      <polyline points="560,496 560,513" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-15">
+      <polyline points="560,589 560,610" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-16">
+      <polyline points="560,680 560,702" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-17">
+      <polyline points="709,730.5 740,730.5 740,191 664,191" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-18">
+      <polyline points="911,196 911,217" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-19">
+      <polyline points="911,260 911,281" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-20">
+      <polyline points="911,328 911,349" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-21">
+      <polyline points="911,396 911,417" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-22">
+      <polyline points="911,460 911,481" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-23">
+      <polyline points="911,524 911,545" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-24">
+      <polyline points="1185,196 1185,217" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-25">
+      <polyline points="1185,260 1185,281" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-26">
+      <polyline points="1185,328 1185,349" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-27">
+      <polyline points="1185,396 1185,417" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-28">
+      <polyline points="1185,460 1185,481" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="notes-background">
+      <rect stroke-width="1.4" x="796" y="596" width="504" height="169" fill="#F8FAFC" stroke="#CBD5E1" />
+    </g>
+    <g id="notes-title">
+      <text font-size="16" font-weight="700" fill="#0F172A">
+        <tspan x="810" y="617.02">Implementation Notes</tspan>
+      </text>
+    </g>
+    <g id="notes-timer-title">
+      <text font-size="14" font-weight="700" fill="#0F172A">
+        <tspan x="810" y="639.83">Timer Configuration</tspan>
+      </text>
+    </g>
+    <g id="notes-timer-body">
+      <text font-size="13" font-weight="400" fill="#475569">
+        <tspan x="810" y="653.485">16-bit Timer1 in CTC mode</tspan>
+        <tspan x="810" y="669.485">Prescaler: 256 (32 µs per tick)</tspan>
+        <tspan x="810" y="685.485">Calculated interval: 200–2000 ms</tspan>
+      </text>
+    </g>
+    <g id="notes-irq-title">
+      <text font-size="14" font-weight="700" fill="#0F172A">
+        <tspan x="1038" y="639.83">Interrupt Handling</tspan>
+      </text>
+    </g>
+    <g id="notes-irq-body">
+      <text font-size="13" font-weight="400" fill="#475569">
+        <tspan x="1038" y="653.485">Hardware events trigger enabled ISRs.</tspan>
+        <tspan x="1038" y="669.485">Bit 0: Frame Request (main loop)</tspan>
+        <tspan x="1038" y="685.485">Bit 1: ADC Ready (initialization)</tspan>
+      </text>
+    </g>
+    <g id="notes-ws-title">
+      <text font-size="14" font-weight="700" fill="#0F172A">
+        <tspan x="810" y="706.83">WS2812 Transmission</tspan>
+      </text>
+    </g>
+    <g id="notes-ws-body">
+      <text font-size="13" font-weight="400" fill="#475569">
+        <tspan x="810" y="726.985">WS_BIT, WS_BYTE and WS_PIXEL generate the waveform in software.</tspan>
+        <tspan x="810" y="742.985">PB0 stays LOW between frames to provide the reset interval.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

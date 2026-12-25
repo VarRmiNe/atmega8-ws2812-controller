@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="ws2812-firmware" name="System Architecture">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1200" pageHeight="630" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="background" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1.35;connectable=0;movable=0;resizable=0;selectable=0;locked=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1200" height="630" as="geometry" />
+        </mxCell>
+        <mxCell id="mcu-panel" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.35;rounded=1;absoluteArcSize=1;arcSize=14;connectable=0;movable=0;resizable=0;selectable=0;locked=1;" vertex="1" parent="1">
+          <mxGeometry x="186" y="72" width="802" height="484" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="WS2812 Controller — System Architecture" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=30;fontColor=#0F172A;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=none;strokeColor=none;strokeWidth=1.35;" vertex="1" parent="1">
+          <mxGeometry x="24" y="18" width="1152" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="mcu" value="ATmega8" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=23;fontColor=#0F172A;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=none;strokeColor=none;strokeWidth=1.35;" vertex="1" parent="1">
+          <mxGeometry x="205" y="87" width="230" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="platform" value="8 MHz, AVR Assembly" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#0F172A;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=none;strokeColor=none;strokeWidth=1.35;" vertex="1" parent="1">
+          <mxGeometry x="205" y="116" width="230" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="input-label" value="Input" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#0F172A;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=none;strokeColor=none;strokeWidth=1.35;" vertex="1" parent="1">
+          <mxGeometry x="24" y="149" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="output-label" value="Output" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#0F172A;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=none;strokeColor=none;strokeWidth=1.35;" vertex="1" parent="1">
+          <mxGeometry x="1045" y="359" width="140" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="pot" value="Potentiometer&#10;RV1, 1 kΩ&#10;0–5 V nominal" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.35;rounded=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="191" width="136" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="adc" value="ADC&#10;PC0 / ADC0&#10;10-bit, AVCC&#10;62.5 kHz" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=#EFF6FF;strokeColor=#475569;strokeWidth=1.35;rounded=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="221" y="191" width="132" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="adc-isr" value="ADC ISR&#10;Read result&#10;Store in SRAM" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=#F0FDF4;strokeColor=#475569;strokeWidth=1.35;rounded=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="418" y="191" width="130" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="sram" value="SRAM&#10;adc_low&#10;adc_high" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=#EFF6FF;strokeColor=#475569;strokeWidth=1.35;rounded=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="600" y="191" width="132" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="Main Loop&#10;Calculate interval&#10;Select RGB color&#10;Schedule next frame" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.35;rounded=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="785" y="191" width="179" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="timer-isr" value="Timer1 Compare ISR&#10;Stop timer&#10;Set Frame Request&#10;in r21" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=#F0FDF4;strokeColor=#475569;strokeWidth=1.35;rounded=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="527" y="403" width="157" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="timer" value="Timer1&#10;16-bit CTC&#10;÷256, 32 µs&#10;200–2000 ms" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=16;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=#EFF6FF;strokeColor=#475569;strokeWidth=1.35;rounded=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="728" y="403" width="113" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="tx" value="WS2812 TX&#10;Bit-banging&#10;IRQ masked&#10;192 bits&#10;240 µs" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=14;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=#FEF3C7;strokeColor=#475569;strokeWidth=1.35;rounded=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="861" y="403" width="107" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="leds" value="8 × WS2812&#10;Addressable RGB&#10;GRB, MSB first&#10;800 kbit/s" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.35;rounded=1;absoluteArcSize=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1045" y="403" width="135" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="compare-label" value="Timer1 Compare Match A event" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=12;fontColor=#0F172A;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=none;strokeColor=none;strokeWidth=1.35;" vertex="1" parent="1">
+          <mxGeometry x="580" y="522" width="209" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-data" value="Data flow" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#0F172A;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=none;strokeColor=none;strokeWidth=1.35;" vertex="1" parent="1">
+          <mxGeometry x="91" y="573" width="122" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-irq" value="Interrupt event" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#0F172A;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=none;strokeColor=none;strokeWidth=1.35;" vertex="1" parent="1">
+          <mxGeometry x="290" y="573" width="125" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-control" value="Control / software flag" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#0F172A;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=none;strokeColor=none;strokeWidth=1.35;" vertex="1" parent="1">
+          <mxGeometry x="516" y="573" width="215" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-color" value="Timing calculated for an 8 MHz CPU clock." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontSize=15;fontColor=#0F172A;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;fillColor=none;strokeColor=none;strokeWidth=1.35;" vertex="1" parent="1">
+          <mxGeometry x="815" y="573" width="361" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="0–5 V" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;fontFamily=Arial;fontSize=14;fontColor=#0F172A;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="pot" target="adc">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="ADC IRQ" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;fontFamily=Arial;fontSize=14;fontColor=#0F172A;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;fixDash=1;dashPattern=5 4;" edge="1" parent="1" source="adc" target="adc-isr">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;fontFamily=Arial;fontSize=14;fontColor=#0F172A;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="adc-isr" target="sram">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="10-bit" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;fontFamily=Arial;fontSize=14;fontColor=#0F172A;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="sram" target="main">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="Start single conversion" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;fontFamily=Arial;fontSize=14;fontColor=#0F172A;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;dashed=1;fixDash=1;dashPattern=9 4 2 4;" edge="1" parent="1" source="main" target="adc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="874.5" y="151" />
+              <mxPoint x="287" y="151" />
+            </Array>
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="OCR1A" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;fontFamily=Arial;fontSize=14;fontColor=#0F172A;exitX=0.08379888268156424;exitY=1;exitPerimeter=0;entryX=0.6371681415929203;entryY=0;entryPerimeter=0;dashed=1;fixDash=1;dashPattern=9 4 2 4;" edge="1" parent="1" source="main" target="timer">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="32" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;fontFamily=Arial;fontSize=14;fontColor=#0F172A;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;dashed=1;fixDash=1;dashPattern=5 4;" edge="1" parent="1" source="timer" target="timer-isr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" value="Frame Request (polled)" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;fontFamily=Arial;fontSize=14;fontColor=#0F172A;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0;entryY=0.8076923076923077;entryPerimeter=0;dashed=1;fixDash=1;dashPattern=9 4 2 4;" edge="1" parent="1" source="timer-isr" target="main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="605.5" y="340" />
+              <mxPoint x="765" y="340" />
+              <mxPoint x="765" y="275" />
+            </Array>
+            <mxPoint x="-13" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="GRB data" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;fontFamily=Arial;fontSize=14;fontColor=#0F172A;exitX=0.723463687150838;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="main" target="tx">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="38" y="15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" value="PB0 → DIN" style="noEdgeStyle=1;orthogonal=1;rounded=0;html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;fontFamily=Arial;fontSize=14;fontColor=#0F172A;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="tx" target="leds">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-line-1" style="html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="24" y="585" as="sourcePoint" />
+            <mxPoint x="77" y="585" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-line-2" style="html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;dashed=1;fixDash=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="223" y="585" as="sourcePoint" />
+            <mxPoint x="276" y="585" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-line-3" style="html=0;endArrow=block;endFill=1;endSize=6;strokeColor=#475569;strokeWidth=1.6;dashed=1;fixDash=1;dashPattern=9 4 2 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="449" y="585" as="sourcePoint" />
+            <mxPoint x="502" y="585" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

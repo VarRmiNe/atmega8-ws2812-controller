@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">WS2812 Controller — System Architecture</title>
+  <desc id="svg-desc">An ATmega8 reads a potentiometer through ADC0, schedules updates with Timer1, and sends software-timed GRB frames over PB0 to eight WS2812 LEDs.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#475569" />
+    </marker>
+  </defs>
+  <g fill="#0F172A" font-family="Arial, Helvetica, sans-serif">
+    <g id="background">
+      <rect x="0" y="0" width="1200" height="630" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.35" />
+    </g>
+    <g id="mcu-panel">
+      <rect x="186" y="72" width="802" height="484" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.35" />
+    </g>
+    <g id="title">
+      <text text-anchor="start" font-size="30" font-weight="700">
+        <tspan x="24" y="46.85">WS2812 Controller — System Architecture</tspan>
+      </text>
+    </g>
+    <g id="mcu">
+      <text text-anchor="start" font-size="23" font-weight="700">
+        <tspan x="205" y="107.435">ATmega8</tspan>
+      </text>
+    </g>
+    <g id="platform">
+      <text text-anchor="start" font-size="16" font-weight="400">
+        <tspan x="205" y="131.02">8 MHz, AVR Assembly</tspan>
+      </text>
+    </g>
+    <g id="input-label">
+      <text text-anchor="start" font-size="16" font-weight="700">
+        <tspan x="24" y="165.02">Input</tspan>
+      </text>
+    </g>
+    <g id="output-label">
+      <text text-anchor="start" font-size="16" font-weight="700">
+        <tspan x="1045" y="375.02">Output</tspan>
+      </text>
+    </g>
+    <g id="pot">
+      <rect x="20" y="191" width="136" height="104" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.35" />
+      <text text-anchor="middle" font-size="16" font-weight="400">
+        <tspan x="88" y="229.64">Potentiometer</tspan>
+        <tspan x="88" y="248.52">RV1, 1 kΩ</tspan>
+        <tspan x="88" y="267.4">0–5 V nominal</tspan>
+      </text>
+    </g>
+    <g id="adc">
+      <rect x="221" y="191" width="132" height="104" rx="5" fill="#EFF6FF" stroke="#475569" stroke-width="1.35" />
+      <text text-anchor="middle" font-size="16" font-weight="400">
+        <tspan x="287" y="220.2">ADC</tspan>
+        <tspan x="287" y="239.08">PC0 / ADC0</tspan>
+        <tspan x="287" y="257.96">10-bit, AVCC</tspan>
+        <tspan x="287" y="276.84">62.5 kHz</tspan>
+      </text>
+    </g>
+    <g id="adc-isr">
+      <rect x="418" y="191" width="130" height="104" rx="5" fill="#F0FDF4" stroke="#475569" stroke-width="1.35" />
+      <text text-anchor="middle" font-size="16" font-weight="400">
+        <tspan x="483" y="229.64">ADC ISR</tspan>
+        <tspan x="483" y="248.52">Read result</tspan>
+        <tspan x="483" y="267.4">Store in SRAM</tspan>
+      </text>
+    </g>
+    <g id="sram">
+      <rect x="600" y="191" width="132" height="104" rx="5" fill="#EFF6FF" stroke="#475569" stroke-width="1.35" />
+      <text text-anchor="middle" font-size="16" font-weight="400">
+        <tspan x="666" y="229.64">SRAM</tspan>
+        <tspan x="666" y="248.52">adc_low</tspan>
+        <tspan x="666" y="267.4">adc_high</tspan>
+      </text>
+    </g>
+    <g id="main">
+      <rect x="785" y="191" width="179" height="104" rx="5" fill="#F1F5F9" stroke="#475569" stroke-width="1.35" />
+      <text text-anchor="middle" font-size="16" font-weight="400">
+        <tspan x="874.5" y="220.2">Main Loop</tspan>
+        <tspan x="874.5" y="239.08">Calculate interval</tspan>
+        <tspan x="874.5" y="257.96">Select RGB color</tspan>
+        <tspan x="874.5" y="276.84">Schedule next frame</tspan>
+      </text>
+    </g>
+    <g id="timer-isr">
+      <rect x="527" y="403" width="157" height="113" rx="5" fill="#F0FDF4" stroke="#475569" stroke-width="1.35" />
+      <text text-anchor="middle" font-size="15" font-weight="400">
+        <tspan x="605.5" y="438.125">Timer1 Compare ISR</tspan>
+        <tspan x="605.5" y="455.825">Stop timer</tspan>
+        <tspan x="605.5" y="473.525">Set Frame Request</tspan>
+        <tspan x="605.5" y="491.225">in r21</tspan>
+      </text>
+    </g>
+    <g id="timer">
+      <rect x="728" y="403" width="113" height="113" rx="5" fill="#EFF6FF" stroke="#475569" stroke-width="1.35" />
+      <text text-anchor="middle" font-size="16" font-weight="400">
+        <tspan x="784.5" y="436.7">Timer1</tspan>
+        <tspan x="784.5" y="455.58">16-bit CTC</tspan>
+        <tspan x="784.5" y="474.46">÷256, 32 µs</tspan>
+        <tspan x="784.5" y="493.34">200–2000 ms</tspan>
+      </text>
+    </g>
+    <g id="tx">
+      <rect x="861" y="403" width="107" height="113" rx="5" fill="#FEF3C7" stroke="#475569" stroke-width="1.35" />
+      <text text-anchor="middle" font-size="14" font-weight="400">
+        <tspan x="914.5" y="431.29">WS2812 TX</tspan>
+        <tspan x="914.5" y="447.81">Bit-banging</tspan>
+        <tspan x="914.5" y="464.33">IRQ masked</tspan>
+        <tspan x="914.5" y="480.85">192 bits</tspan>
+        <tspan x="914.5" y="497.37">240 µs</tspan>
+      </text>
+    </g>
+    <g id="leds">
+      <rect x="1045" y="403" width="135" height="113" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.35" />
+      <text text-anchor="middle" font-size="15" font-weight="400">
+        <tspan x="1112.5" y="438.125">8 × WS2812</tspan>
+        <tspan x="1112.5" y="455.825">Addressable RGB</tspan>
+        <tspan x="1112.5" y="473.525">GRB, MSB first</tspan>
+        <tspan x="1112.5" y="491.225">800 kbit/s</tspan>
+      </text>
+    </g>
+    <g id="compare-label">
+      <text text-anchor="middle" font-size="12" font-weight="400">
+        <tspan x="684.5" y="537.14">Timer1 Compare Match A event</tspan>
+      </text>
+    </g>
+    <g id="legend-data">
+      <text text-anchor="start" font-size="15" font-weight="400">
+        <tspan x="91" y="589.675">Data flow</tspan>
+      </text>
+    </g>
+    <g id="legend-irq">
+      <text text-anchor="start" font-size="15" font-weight="400">
+        <tspan x="290" y="589.675">Interrupt event</tspan>
+      </text>
+    </g>
+    <g id="legend-control">
+      <text text-anchor="start" font-size="15" font-weight="400">
+        <tspan x="516" y="589.675">Control / software flag</tspan>
+      </text>
+    </g>
+    <g id="legend-color">
+      <text text-anchor="start" font-size="15" font-weight="400">
+        <tspan x="815" y="589.675">Timing calculated for an 8 MHz CPU clock.</tspan>
+      </text>
+    </g>
+    <g id="edge-1">
+      <polyline points="156,243 221,243" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <text x="188.5" y="236.8" text-anchor="middle" font-size="14">0–5 V</text>
+    </g>
+    <g id="edge-2">
+      <polyline points="353,243 418,243" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="5 4" />
+      <text x="385.5" y="236.8" text-anchor="middle" font-size="14">ADC IRQ</text>
+    </g>
+    <g id="edge-3">
+      <polyline points="548,243 600,243" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+    </g>
+    <g id="edge-4">
+      <polyline points="732,243 785,243" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <text x="758.5" y="236.8" text-anchor="middle" font-size="14">10-bit</text>
+    </g>
+    <g id="edge-5">
+      <polyline points="874.5,191 874.5,151 287,151 287,191" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 4 2 4" />
+      <text x="580.75" y="144.8" text-anchor="middle" font-size="14">Start single conversion</text>
+    </g>
+    <g id="edge-6">
+      <polyline points="800,295 800,403" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 4 2 4" />
+      <text x="832" y="353.8" text-anchor="middle" font-size="14">OCR1A</text>
+    </g>
+    <g id="edge-7">
+      <polyline points="728,459.5 684,459.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="5 4" />
+    </g>
+    <g id="edge-8">
+      <polyline points="605.5,403 605.5,340 765,340 765,275 785,275" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="9 4 2 4" />
+      <text x="683.25" y="333.8" text-anchor="middle" font-size="14">Frame Request (polled)</text>
+    </g>
+    <g id="edge-9">
+      <polyline points="914.5,295 914.5,403" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <text x="952.5" y="368.8" text-anchor="middle" font-size="14">GRB data</text>
+    </g>
+    <g id="edge-10">
+      <polyline points="968,459.5 1045,459.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <text x="1006.5" y="453.3" text-anchor="middle" font-size="14">PB0 → DIN</text>
+    </g>
+    <line id="legend-line-1" x1="24" y1="585" x2="77" y2="585" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" />
+    <line id="legend-line-2" x1="223" y1="585" x2="276" y2="585" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="5 4" />
+    <line id="legend-line-3" x1="449" y1="585" x2="502" y2="585" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="9 4 2 4" />
+  </g>
+</svg>
