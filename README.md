@@ -71,25 +71,11 @@ The nominal values use representative ADC codes. The bit capture shows 1.25 µs 
 
 ![Original Proteus oscilloscope capture with 1.25 microseconds between rising edges](docs/images/bit-timing-simulation.png)
 
-## Building the Firmware
-
-On Windows, install AVRASM2 and its ATmega8 device include, `m8def.inc`. Run the build from the repository root in PowerShell.
-
-```powershell
-.\tools\build.ps1
-```
-
-The script looks for `avrasm2.exe` on `PATH` and then in the default Proteus 8 Professional installation. By default it expects the include file in `Appnotes` beside the assembler. Supply both paths for a different installation.
-
-```powershell
-.\tools\build.ps1 -AssemblerPath "C:\AVR Tools\avrasm2.exe" -IncludeDirectory "C:\AVR Tools\Appnotes"
-```
-
-The output is `build/ws2812-controller.hex`. The build was checked with AVRASM2 2.1.42 and produced the same addressed Flash bytes as the coursework firmware. See the [AVR Assembler command-line reference](https://onlinedocs.microchip.com/oxy/GUID-E06F3258-483F-4A7B-B1F8-69933E029363-en-US-2/GUID-EA460BF0-F9E7-4A8D-A624-047DFB8CC4AF.html).
-
 ## Running the Simulation
 
-Recreate the virtual schematic in Proteus VSM using the [simulation setup](simulation/README.md). Set the ATmega8 clock to 8 MHz, select the generated HEX as its Program File, and monitor PB0 while changing RV1. The setup guide explains why the original simulator archive is excluded.
+The firmware was built with AVRASM2 2.1.42 and produced the same Flash bytes at the same addresses as the coursework firmware. See the [build and simulation guide](simulation/README.md).
+
+Recreate the virtual schematic in Proteus VSM. Set the ATmega8 clock to 8 MHz, select the generated HEX as its Program File, and monitor PB0 while changing RV1. The setup guide explains why the original simulator archive is excluded.
 
 ## Design Trade-offs
 

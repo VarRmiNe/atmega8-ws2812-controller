@@ -1,6 +1,22 @@
 # Proteus Simulation Setup
 
-The original captures use **Proteus 8 Professional**. To recreate the setup, use Proteus VSM with the ATmega8 model, an interactive potentiometer, the WS2812 model, and a virtual oscilloscope. For firmware builds, follow the [AVRASM2 setup](../README.md#building-the-firmware).
+The original captures use **Proteus 8 Professional**. To recreate the setup, use Proteus VSM with the ATmega8 model, an interactive potentiometer, the WS2812 model, and a virtual oscilloscope.
+
+## Build the Firmware
+
+On Windows, install AVRASM2 and its ATmega8 device include, `m8def.inc`. Run the build from the repository root in PowerShell.
+
+```powershell
+.\tools\build.ps1
+```
+
+The script looks for `avrasm2.exe` on `PATH` and then in the default Proteus 8 Professional installation. By default it expects the include file in `Appnotes` beside the assembler. Supply both paths for a different installation.
+
+```powershell
+.\tools\build.ps1 -AssemblerPath "C:\AVR Tools\avrasm2.exe" -IncludeDirectory "C:\AVR Tools\Appnotes"
+```
+
+The output is `build/ws2812-controller.hex`. See the [AVR Assembler command-line reference](https://onlinedocs.microchip.com/oxy/GUID-E06F3258-483F-4A7B-B1F8-69933E029363-en-US-2/GUID-EA460BF0-F9E7-4A8D-A624-047DFB8CC4AF.html).
 
 ## Recreate the Virtual Circuit
 
@@ -9,7 +25,7 @@ Use the [original schematic](../docs/images/proteus-schematic.png) as the wiring
 1. Place an `ATMEGA8` and set its **Clock Frequency** to **8 MHz** in the component properties.
 2. Connect a 1 kΩ interactive potentiometer between the nominal 5 V rail and ground. Connect its wiper to `PC0/ADC0`. Match the depicted AVCC and AREF rail connections in the virtual circuit.
 3. Connect `PB0` to the `WS2812_8` data input and to channel A of the digital oscilloscope. The virtual LED model represents eight pixels. Keep the circuit on a common ground.
-4. Build the firmware from the repository root. In the ATmega8 component properties, set **Program File** to `build/ws2812-controller.hex` from your local checkout.
+4. In the ATmega8 component properties, set **Program File** to `build/ws2812-controller.hex` from your local checkout.
 
 ## Run and Observe
 
