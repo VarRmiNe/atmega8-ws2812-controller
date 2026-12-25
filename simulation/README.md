@@ -1,6 +1,8 @@
 # Proteus Simulation Setup
 
-The original captures use **Proteus 8 Professional**. To recreate the setup, use Proteus VSM with the ATmega8 model, an interactive potentiometer, the WS2812 model, and a virtual oscilloscope.
+Open [ws2812-controller.pdsprj](ws2812-controller.pdsprj) in Proteus VSM and press **Run**. Keep the bundled [ws2812-controller.hex](ws2812-controller.hex) in the same folder. The ATmega8 already points to it by relative filename and runs at 8 MHz.
+
+The project was opened and simulated in Proteus 8.13 Professional from a different folder after packaging. The bundled HEX runs the original firmware. A compiler is only needed to rebuild it.
 
 ## Build the Firmware
 
@@ -16,16 +18,11 @@ The script looks for `avrasm2.exe` on `PATH` and then in the default Proteus 8 P
 .\tools\build.ps1 -AssemblerPath "C:\AVR Tools\avrasm2.exe" -IncludeDirectory "C:\AVR Tools\Appnotes"
 ```
 
-The output is `build/ws2812-controller.hex`. See the [AVR Assembler command-line reference](https://onlinedocs.microchip.com/oxy/GUID-E06F3258-483F-4A7B-B1F8-69933E029363-en-US-2/GUID-EA460BF0-F9E7-4A8D-A624-047DFB8CC4AF.html).
+To test a rebuild, copy `build/ws2812-controller.hex` over the matching file next to the Proteus project in your local checkout. See the [AVR Assembler command-line reference](https://onlinedocs.microchip.com/oxy/GUID-E06F3258-483F-4A7B-B1F8-69933E029363-en-US-2/GUID-EA460BF0-F9E7-4A8D-A624-047DFB8CC4AF.html).
 
-## Recreate the Virtual Circuit
+## Circuit Reference
 
-Use the [original schematic](../docs/images/proteus-schematic.png) as the wiring reference.
-
-1. Place an `ATMEGA8` and set its **Clock Frequency** to **8 MHz** in the component properties.
-2. Connect a 1 kΩ interactive potentiometer between the nominal 5 V rail and ground. Connect its wiper to `PC0/ADC0`. Match the depicted AVCC and AREF rail connections in the virtual circuit.
-3. Connect `PB0` to the `WS2812_8` data input and to channel A of the digital oscilloscope. The virtual LED model represents eight pixels. Keep the circuit on a common ground.
-4. In the ATmega8 component properties, set **Program File** to `build/ws2812-controller.hex` from your local checkout.
+The [original schematic](../docs/images/proteus-schematic.png) shows the ATmega8, 1 kΩ RV1 on PC0/ADC0, and the eight-pixel WS2812 model. PB0 drives the LED input and channel A of the oscilloscope.
 
 ## Run and Observe
 
@@ -38,8 +35,6 @@ See the [original captures and expected intervals](../docs/simulation-results.md
 
 ## Portability
 
-Reproduction starts from the schematic and the generated HEX. The coursework archive is excluded because its schematic records contain absolute VSM Studio build paths and its embedded debug object contains local source paths. Availability of `WS2812_8` depends on the installed Proteus libraries. For PB0 timing alone, use the ATmega8 and oscilloscope portion of the circuit.
-
-The original captures establish the observed behavior in the coursework project. This reconstruction procedure has not been run against the packaged firmware.
+The packaged project uses the HEX directly. The original VSM Studio source attachment and debug object were removed from the copy. A Proteus edition with VSM and the required device models is needed to run it. Other Proteus versions were not tested.
 
 See [Labcenter's HEX-loading instructions](https://www.labcenter.com/compilers/).

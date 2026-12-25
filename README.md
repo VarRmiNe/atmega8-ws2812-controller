@@ -75,7 +75,7 @@ The nominal values use representative ADC codes. The bit capture shows 1.25 µs 
 
 The firmware was built with AVRASM2 2.1.42 and produced the same Flash bytes at the same addresses as the coursework firmware. See the [build and simulation guide](simulation/README.md).
 
-Recreate the virtual schematic in Proteus VSM. Set the ATmega8 clock to 8 MHz, select the generated HEX as its Program File, and monitor PB0 while changing RV1. The setup guide explains why the original simulator archive is excluded.
+Download or clone this repository, then open the [Proteus project](simulation/ws2812-controller.pdsprj) and press Run. Keep the bundled HEX next to the project. This setup was tested in Proteus 8.13 Professional.
 
 ## Design Trade-offs
 

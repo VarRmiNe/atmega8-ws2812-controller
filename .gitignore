@@ -1,5 +1,6 @@
 /build/
 *.hex
+!/simulation/ws2812-controller.hex
 *.eep
 *.obj
 *.lst
